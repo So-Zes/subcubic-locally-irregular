@@ -74,7 +74,7 @@ The formal proof handles this bipartition whenever it exists. The remaining cons
 
 **Lemma 4.3 (cactus complement).** In a connected subcubic graph one can take $I$ admissible with $K(G-I)$ of maximum degree at most two.
 
-*Proof.* If $K(G)$ already has this bound, take $I=\varnothing$. Otherwise a vertex of degree three in $K(G)$ is cubic in $G$, with every incident edge a nonbridge. Its singleton is admissible by Lemma 4.2. There is therefore a nonempty admissible set. By finiteness choose such a set maximal under inclusion. Suppose that a vertex $v$ of $J=G-I$ has three neighbours in $K(J)$. They exhaust its neighbours even in $G$, so $v$ is cubic in $G$ and has no neighbour in $I$. All three incident edges in $J$ are nonbridges. Lemma 4.2 now applies to $J$, so $I\cup\{v\}$ would still be admissible. ∎
+*Proof.* If $K(G)$ already has this bound, take $I=\varnothing$. Otherwise a vertex of degree three in $K(G)$ is cubic in $G$, with every incident edge a nonbridge. Its singleton is admissible by Lemma 4.2. There is therefore a nonempty admissible set. By finiteness choose such a set maximal under inclusion. Suppose that a vertex $v$ of $J=G-I$ has three neighbours in $K(J)$. They exhaust its neighbours even in $G$, so $v$ is cubic in $G$ and has no neighbour in $I$. All three incident edges in $J$ are nonbridges. Lemma 4.2 now applies to $J$, so $I\cup\lbrace v\rbrace$ would still be admissible. ∎
 
 **Lemma 4.4 (empty centre set).** If $K(G)$ has maximum degree at most two, a separating four-colouring of a subcubic $G$ can be converted into a separating three-colouring.
 
@@ -92,7 +92,7 @@ Hence $J$ is a cactus with vertex-disjoint cycles. We still have to colour its e
 
 ## 5. Local states and propagation
 
-**Definition 5.1 (port).** Use colours $0,1,2$, with $0,1$ called ordinary and $2$ red. A *port* at an incidence of an edge is $(c,m)$, its colour and the **total** number $m\in\{1,2,3\}$ of edges of that colour at this endpoint. There are nine ports. We say $p$ and $q$ *link*, written $D(p,q)$, when they have the same colour and different multiplicities. A *row* at a vertex lists one port for each neighbour. It is *counted* if the multiplicity of each entry equals the number of entries of its colour. The empty row is counted. For compact storage the index of $(c,m)$ is $3c+m-1$. Lean stores $m-1$, the number of *other* edges of colour $c$.
+**Definition 5.1 (port).** Use colours $0,1,2$, with $0,1$ called ordinary and $2$ red. A *port* at an incidence of an edge is $(c,m)$, its colour and the **total** number $m\in\lbrace 1,2,3\rbrace$ of edges of that colour at this endpoint. There are nine ports. We say $p$ and $q$ *link*, written $D(p,q)$, when they have the same colour and different multiplicities. A *row* at a vertex lists one port for each neighbour. It is *counted* if the multiplicity of each entry equals the number of entries of its colour. The empty row is counted. For compact storage the index of $(c,m)$ is $3c+m-1$. Lean stores $m-1$, the number of *other* edges of colour $c$.
 
 **Lemma 5.2 (assembly).** Counted rows at all vertices, linking across every edge, give a separating edge-colouring. For a tree of bags it suffices to check internal edges, spokes to the specified centre rows, and the single link above each tree edge.
 
@@ -196,7 +196,7 @@ The loop terminates since there are at most $2^{81}$ matrices. It enumerates exa
 | 1 | 1,232 | 123 |
 | 3 | 1,209 | 114 |
 
-For each of the 114 matrices $M$ in the second row and each $d=1,2,3$, take $a,b$ in $\{0,1,2\}$ and an ordinary colour $c$ for the third edge. In $(a,b,c)$ require the count of $c$ to differ from $d$. Let $p,q$ be the ports for $a,b$ in this row. Test $(q,p)\in M$. At least one of the 18 trials succeeds for each of the 342 pairs $(M,d)$. These loops and the definition of a point site specify the entire long-cycle check.
+For each of the 114 matrices $M$ in the second row and each $d=1,2,3$, take $a,b$ in $\lbrace 0,1,2\rbrace$ and an ordinary colour $c$ for the third edge. In $(a,b,c)$ require the count of $c$ to differ from $d$. Let $p,q$ be the ports for $a,b$ in this row. Test $(q,p)\in M$. At least one of the 18 trials succeeds for each of the 342 pairs $(M,d)$. These loops and the definition of a point site specify the entire long-cycle check.
 
 The certificate proof verifies inclusions, which suffice since a successful pair remains successful in a larger relation. It checks the five one-site products, the 25 two-site products and a representative contained in each of the 125 three-site seeds. For each of the $5\cdot114=570$ possible prepends it checks a representative contained in $A_sM$. Induction gives a certified subset of $W(w)$ at **every** length at least three. The 342 closure witnesses and the short triangle checks complete `Ports.cycle_tables`. ∎
 
@@ -276,7 +276,7 @@ Lemma 5.4 now makes all actual bridge ends link. Red spokes also link, including
 
 **Lemma 7.4 (placing two marks).** Suppose every bag is a point or a triangle without a spoke. For any chosen $w\in I$ we can enter the tree of bags through one spoke of $w$. Exactly two further contacts lead back to $w$. The resulting three arms from $w$ to one junction use the nine tile types of Definition 5.3 after the off-arm branches are closed. At most one arm is direct.
 
-*Proof.* The three distinct neighbours $v_0,v_1,v_2$ of $w$ lie in three different singleton bags. Indeed they are in $J$, a triangle bag cannot meet a spoke, and a singleton contains just one vertex. Root the tree at $v_0$, using $wv_0$ as the entering edge. Reserve $w$ for a new, possibly nonmonochromatic, row. Treat a contact with $I\setminus\{w\}$ as a fixed red end and mark a remaining contact with $w$.
+*Proof.* The three distinct neighbours $v_0,v_1,v_2$ of $w$ lie in three different singleton bags. Indeed they are in $J$, a triangle bag cannot meet a spoke, and a singleton contains just one vertex. Root the tree at $v_0$, using $wv_0$ as the entering edge. Reserve $w$ for a new, possibly nonmonochromatic, row. Treat a contact with $I\setminus\lbrace w\rbrace$ as a fixed red end and mark a remaining contact with $w$.
 
 Here is the explicit accounting of the incidences. In a point entered at $v$ from $p$, list $p$ followed by the other neighbours of $v$, at most two. In a triangle entered at $v$ from $p$, write its other vertices as $a,b$. The three rows of neighbour names are
 

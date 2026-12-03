@@ -1,0 +1,21 @@
+name = "SubcubicLocallyIrregular"
+version = "1.0.0"
+defaultTargets = ["SubcubicLocallyIrregular"]
+# Plain (non-`module`) Lean files may import Mathlib without a warning.
+allowNonModules = true
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "SubcubicLocallyIrregular"
+globs = ["SubcubicLocallyIrregular.*"]
